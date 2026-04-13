@@ -1,0 +1,167 @@
+
+
+* { 
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+}
+
+body {
+    background-color: #feeda8;
+    color: #3b2c17;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+ background-color: #feeda8;
+ width: 90%;
+ max-width: 800px;
+
+ border: 2px solid aliceblue;
+ border-radius: 6px;
+ padding: 16px;
+ box-shadow: 0 0 2px 2px;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+}
+
+.questions-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.question {
+    font-size: 20px;
+    font-weight:600;
+    text-align: center;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.answers-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    white-space: normal;
+    word-wrap: break-word;
+    text-align: center;
+    height: auto;
+    padding: 10px;
+}
+
+.next-question {
+    margin-top: 32px;
+}
+
+.button {
+    background-color: rgb(251, 251, 251);
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    border: 0;
+    border-radius: 6px;
+    height: 48px;
+    padding: 0 32px;
+
+    transition: filter (0.2s);
+}
+
+.button:not(:disabled):hover {
+    filter:brightness(0.8);
+}
+
+.answer:disabled {
+    cursor: not-allowed;
+}
+
+.final-message {
+    font-size: 20px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.final-message span {
+    display: block;
+    margin-top: 8px;
+}
+
+.hide {
+    display: none;
+}
+
+.feedback {
+    margin-top: 20px;
+    font-weight:lighter;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+}
+
+.feedback.true {
+    color: rgb(151, 223, 151);
+}
+
+.feedback.false {
+    color: rgb(255, 84, 84);
+}
+
+.correct {
+    background-color: rgb(151, 223, 151);
+}
+
+.incorrect {
+    background-color: rgb(225, 84, 84)
+}
+
+.welcome {
+    font-size: 28px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 20px;
+    transition: opacity 0.8s ease;
+    color: #3b2c17;
+}
+
+.welcome.hide {
+    opacity: 0;
+}
+
+.subtitle {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0.8;
+    transition: opacity 0.8s ease;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: #3b2c17;
+}
+
+.subtitle.hide {
+    opacity: 0;
+}
+
+.final-img {
+    width: 120px;
+    margin: 16px 0;
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
+    transition: all 0.8s ease;
+}
+
+.final-img.show {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
