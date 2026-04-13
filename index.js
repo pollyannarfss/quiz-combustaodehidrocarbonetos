@@ -1,12 +1,39 @@
+const $welcomeScreen = document.querySelector(".welcome-screen")
+const $startIntro = document.querySelector(".start-intro")
 const $startGameButton = document.querySelector(".start-quiz")
 const $questionsContainer = document.querySelector(".questions-container")
 const $answerFeedback = document.querySelector(".feedback")
 const $answersContainer = document.querySelector(".answers-container")
 const $questionText = document.querySelector(".question")
 const $nextQuestionButton = document.querySelector(".next-question")
-const $welcome = document.querySelector(".welcome")
-const $subtitle = document.querySelector(".subtitle")
 const clickSound = new Audio("click.mp3")
+const $pages = document.querySelectorAll(".intro-page")
+const $nextIntro = document.querySelector(".next-intro")
+const $startFromIntro = document.querySelector(".start-from-intro")
+const $introContainer = document.querySelector(".intro-container")
+
+if ($startIntro) {
+    $startIntro.addEventListener("click", () => {
+        $welcomeScreen.classList.add("hide")
+        $introContainer.classList.remove("hide")
+    })
+}
+
+if ($nextIntro) {
+    $nextIntro.addEventListener("click", () => {
+        $pages[currentPage].classList.add("hide")
+        currentPage++
+        $pages[currentPage].classList.remove("hide")
+    })
+}
+
+if ($startFromIntro) {
+    $startFromIntro.addEventListener("click", () => {
+        $introContainer.classList.add("hide")
+        $questionsContainer.classList.remove("hide") // 👈 ESSENCIAL
+        startGame()
+    })
+}
 
 
 $startGameButton.addEventListener("click", () => {
@@ -22,20 +49,12 @@ $nextQuestionButton.addEventListener("click", () => {
     displayNextQuestion()
 })
 
+let currentPage = 0
 let currentQuestionIndex = 0
 let totalCorrect = 0
 
 
 function startGame() {
-     $welcome.classList.add("hide")
-     $subtitle.classList.add("hide")
-
-
-    setTimeout(() => {
-        $welcome.style.display = "none"
-        $subtitle.style.display = "none"
-    }, 800)
-
     $startGameButton.classList.add("hide")
     $questionsContainer.classList.remove("hide")
     $nextQuestionButton.classList.add("hide")
@@ -254,9 +273,9 @@ const questions = [
 {
     question: "Em uma situação de baixa concentração de oxigênio, a combustão de um hidrocarboneto pode produzir algumas substâncias altamente tóxicas ou poluentes. Quais são os impactos decorrentes dos produtos exclusivos da combustão incompleta?",
     answers: [
-        { text: "Diminuição da concentração de oxigênio (O²) na atmosfera e poluição dos oceanos.", correct: false, 
+        { text: "Diminuição da concentração de oxigênio (O₂) na atmosfera e poluição dos oceanos.", correct: false, 
             feedback: "O oxigênio consumido na combustão não é suficiente para diminuir a concentração da atmosfera; e a poluição dos oceanos não é impacto direto da combustão incompleta." },
-        { text: "Aumento do gás principal do efeito estufa (CO²) e destruição da camada de ozônio.", correct: false, 
+        { text: "Aumento do gás principal do efeito estufa (CO₂) e destruição da camada de ozônio.", correct: false, 
             feedback: "O gás carbônico não é produto exclusivo da combustão incompleta, como o enunciado pede." },
         { text: "Intoxicação por monóxido de carbono (CO) e danos ao sistema respiratório pela fuligem.", correct: true, 
             feedback: "O monóxido de carbono é altamente tóxico, e a fuligem pode causar diversos problemas respiratórios." },
@@ -265,10 +284,10 @@ const questions = [
     ]
 },
 {
-    question: "A queima de combustíveis fósseis libera, além do CO², óxidos de nitrogênio e dióxido de enxofre, dependendo das impurezas do combustível e da temperatura. Qual efeito ambiental está diretamente ligado a esses dois poluentes?",
+    question: "A queima de combustíveis fósseis libera, além do CO₂, óxidos de nitrogênio e dióxido de enxofre, dependendo das impurezas do combustível e da temperatura. Qual efeito ambiental está diretamente ligado a esses dois poluentes?",
     answers: [
         { text: "Aquecimento global acelerado pelo efeito estufa.", correct: false, 
-            feedback: "O aquecimento global é ligado ao CO² e outros gases do efeito estufa." },
+            feedback: "O aquecimento global é ligado ao CO₂ e outros gases do efeito estufa." },
         { text: "Formação de chuva ácida, que acidifica solos e rios.", correct: true, 
             feedback: "Os compostos citados reagem com água e geram ácido nítrico e ácido sulfúrico, que precipitam como chuva ácida. " },
         { text: "Aumento da camada de ozônio troposférica, que causa câncer de pele.", correct: false, 
