@@ -5,15 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <link rel="stylesheet" href="style.css" />
-  <script src="index.js" async></script>
+  <script src="index.js" defer></script>
 
     <title>Combustão de hidrocarbonetos</title>
 </head>
 <body>
   <div class="container">
-    <h1 class="welcome">Seja bem-vindo ao nosso quiz!</h1>
-    <p class="subtitle">Esse quiz foi programado com finalidade de testar conhecimentos sobre a combustão de hidrocarbonetos. Divirta-se! :)
+    <div class="welcome-screen">
+  <h1>Seja bem-vindo ao nosso quiz!</h1>
+  <p>
+    Esse quiz foi programado com a finalidade de testar conhecimentos sobre combustão de hidrocarbonetos.
+    Divirta-se! :)
+  </p>
+
+  <button class="start-intro button">começar</button>
+</div>
+    <div class="intro-container hide">
+  <div class="intro-page" id="page-1">
+    <h2>Combustão de hidrocarbonetos</h2>
+    <p>
+     A combustão completa dos hidrocarbonetos acontece quando um combustível fóssil, na temperatura certa e com a quantidade certa de oxigênio, reage totalmente com oxigênio e libera energia, dióxido de carbono (CO2) e água (H2O). Já a combustão incompleta acontece quando o oxigênio não é suficiente e a temperatura não é adequada para o combustível fóssil reagir totalmente com o oxigênio, fazendo com que outros produtos sejam liberados além da energia e água, como monóxido de carbono (CO), fuligem e outros hidrocarbonetos não queimados, conhecidos como hidrocarbonetos policíclicos aromáticos (HPAs). 
+
+A liberação de energia na combustão de hidrocarbonetos é um processo exotérmico (com ΔH < 0), no qual o calor e a luz são resultantes de um balanço químico onde a energia liberada na formação dos produtos (CO2 e H2O) supera a energia absorvida para a quebra das ligações dos reagentes. Esse fenômeno é diretamente proporcional à quantidade de massa queimada, atingindo sua eficiência máxima em combustões completas, que transformam integralmente o potencial químico do combustível em energia térmica disponível para o ambiente.
+
     </p>
+
+    <button class="next-intro button">próximo</button>
+  </div>
+  <div class="intro-page hide" id="page-2">
+    <p>
+      O CO2, principal gás do efeito estufa, retém o calor na atmosfera, intensificando o aquecimento global e as mudanças climáticas. A combustão incompleta gera o CO, um gás tóxico e inodoro que reduz o transporte de oxigênio no sangue. Em grande quantidade em um organismo vivo, pode levar a asfixia e morte. Além disso, também gera fuligem, que pode causar problemas respiratórios se ingerida e depositada nos pulmões, bem como a formação de chuva ácida. Ademais, muitos dos hidrocarbonetos não queimados na combustão incompleta podem ser tóxicos e associados ao câncer de pulmão e pele.
+Na combustão de hidrocarbonetos, as reações químicas podem ser representadas por equações que mostram a interação do combustível com o oxigênio, formando novos produtos. Na combustão completa, os produtos são CO2 e H2O, enquanto na combustão incompleta podem ser formados CO e até carbono sólido (fuligem). Para balancear a equação corretamente, é necessário garantir que a quantidade de átomos de cada elemento seja igual nos reagentes e nos produtos, de acordo com a Lei da Conservação da Massas, o que é fundamental para representar corretamente a reação e compreender as proporções envolvidas.
+Sabendo dessas informações, você agora possui os conhecimentos necessários para realizar o quiz. Pronto para começar?
+    </p>
+
+    <button class="start-from-intro button">começar quiz</button>
+  </div>
+</div>
     <div class="questions-container hide"> 
     <span class="question">Pergunta aqui</span>  
     <div class="answers-container">
@@ -25,9 +53,14 @@
     </div>
     <div class="feedback"></div>
     <div class="controls-container">
-        <button class="start-quiz button">Começar quiz</button>
+        <button class="start-quiz button hide">Começar quiz</button>
         <button class="next-question button hide">Próxima pergunta</button>
     </div>
+  </div>  
+</body>
+</html>
+
+
   </div>  
 </body>
 </html>
